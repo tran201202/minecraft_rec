@@ -1,0 +1,64 @@
+from ursina import *
+from ursina.prefabs.first_person_controller import FirstPersonController
+
+app = Ursina()
+
+block = Entity(
+    model='cube',
+    color=color.red,
+    scale=2,
+    position=(0,0,0),
+    collider='box'
+)
+
+block1 = Entity(
+    model='cube',
+    color=color.blue,
+    scale=2,
+    position=(2,0,0),
+    collider='box'
+)
+
+block2 = Entity(
+    model='cube',
+    color=color.yellow,
+    scale=2,
+    position=(-2,0,0),
+    collider='box'
+)
+
+block3 = Entity(
+    model='cube',
+    color=color.light_gray,
+    scale=2,
+    position=(0,0,2),
+    collider='box'
+)
+
+block4 = Entity(
+    model='cube',
+    color=color.white,
+    scale=2,
+    position=(0,0,-2),
+    collider='box'
+)
+
+sphere = Entity(
+    model='sphere',
+    color=color.red,
+    scale=2,
+    position=(0,3,0),
+    collider='sphere'
+)
+
+ground = Entity(
+    model='plane',
+    color=color.lime,
+    scale=20,
+    position=(0, -1, 0),
+    collider='box'
+)
+
+player = FirstPersonController(position=(0,0,5))
+camera.fov = 90
+app.run()
